@@ -21,3 +21,4 @@ jobs:
         with:
           name: Pancar_Kota_Birlestirici_EXE
           path: dist/Pancar_Kota_Birlestirici.exe
+exit:
