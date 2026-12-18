@@ -1,0 +1,23 @@
+name: Windows EXE Olustur
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Kutuphaneleri Yukle ve EXE Olustur
+        run: |
+          pip install pyinstaller pandas openpyxl
+          pyinstaller --noconsole --onefile --name "Pancar_Kota_Birlestirici" pancar_kota_birlestirici.py
+      - name: EXE Dosyasini Paketle
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pancar_Kota_Birlestirici_EXE
+          path: dist/Pancar_Kota_Birlestirici.exe
